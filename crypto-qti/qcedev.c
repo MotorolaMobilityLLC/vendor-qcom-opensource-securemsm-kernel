@@ -336,6 +336,11 @@ static int qcedev_release(struct inode *inode, struct file *file)
 	struct qcedev_handle *handle;
 
 	handle =  file->private_data;
+	if (!handle) {
+		pr_err("%s: invalid handle\n", __func__);
+		return 0;
+	}
+
 	podev =  handle->cntl;
 	if (podev != NULL && podev->magic != QCEDEV_MAGIC) {
 		pr_err("%s: invalid handle %pK\n",
@@ -2349,7 +2354,7 @@ static long qcedev_ext_cipher_ioctl(struct qcedev_handle *handle,
 	return err;
 }
 
-int qcedev_translate_clk_profile(uint32_t clk_profile)
+static int qcedev_translate_clk_profile(uint32_t clk_profile)
 {
 	switch (clk_profile) {
 	// These values were calculated through internal
