@@ -467,14 +467,14 @@ static void smmu_proxy_process_msg(void *buf, size_t size)
 		return;
 
 handle_err:
-	resp = kzalloc(sizeof(resp), GFP_KERNEL);
+	resp = kzalloc(sizeof(*resp), GFP_KERNEL);
 	if (!resp) {
 		pr_err("%s: Failed to allocate memory for response\n", __func__);
 		goto pm_release;
 	}
 
 	resp->msg_type = SMMU_PROXY_ERR_RESP;
-	resp->msg_size = sizeof(resp);
+	resp->msg_size = sizeof(*resp);
 	resp->ret = ret;
 
 	ret = gh_msgq_send(msgq_hdl, resp, resp->msg_size, 0);
@@ -579,7 +579,7 @@ free_buf:
  * out the buffers. If there is a single error for any buffer, we bail out with
  * an error and disregard the rest of the buffers mapped to @context_bank_id.
  */
-int smmu_proxy_clear_all_buffers(void __user *context_bank_id_array,
+static int smmu_proxy_clear_all_buffers(void __user *context_bank_id_array,
 				 __u32 num_cb_ids)
 {
 	unsigned long handle;
@@ -849,7 +849,7 @@ static struct platform_driver smmu_proxy_driver = {
 	},
 };
 
-int __init init_smmu_proxy_driver(void)
+static int __init init_smmu_proxy_driver(void)
 {
 	int ret;
 	struct csf_version csf_version;
