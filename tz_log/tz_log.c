@@ -1141,8 +1141,10 @@ static void dump(char* buf, int len)
 		next = strchr(curr, '\n');
 		if (next == NULL) {
 			len = strlen(curr);
-			if (len <= 0)
+			if (len <= 0) {
+				next = curr;
 				continue;
+			}
 			next = curr + len;
 		} else
 			next[0] = '\0';
